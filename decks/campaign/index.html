@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andalusia App — Campaign</title>
+<meta name="theme-color" content="#120B06">
+<link rel="icon" href="assets/el/app_icon.webp">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/brain.css">
+<link rel="stylesheet" href="../_kit/overview.css">
+<script>
+(function(){var q=location.search,d=document.documentElement;
+if(/[?&]static=1/.test(q))d.classList.add('static');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('calm');})();
+</script>
+<style>.story-watch{display:none!important}
+/* 018 · executive overview in this deck's own colours */
+.xo{--xo-ink:var(--cream);--xo-soft:var(--cream-2);--xo-accent:var(--gold-hi);--xo-line:var(--line);--xo-btn:linear-gradient(135deg,var(--gold-hi),var(--gold));--xo-btn-ink:var(--bg-0)}</style>
+</head>
+<body>
+
+<header class="nav glass glass-dark" id="nav">
+  <a class="nav-brand" href="#hero" aria-label="Back to top"><img src="assets/el/app_icon.webp" alt="" width="30" height="30">Andalusia App <span>Campaign</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Sections"></nav>
+  <div class="nav-now" id="nav-now"></div>
+  <i class="nav-bar" id="nav-bar"></i>
+</header>
+<nav class="dots" id="dots" aria-hidden="true"></nav>
+
+<main id="main">
+  <section id="hero" class="hero" data-label="Open"></section>
+  <!-- 018 · executive overview: filled below from the case's own copy; no data-label, so it is not a chapter in the nav -->
+  <section id="overview"></section>
+  <section id="idea" class="sec idea" data-label="Idea"></section>
+  <section id="brain" class="brain" data-label="Network"></section>
+  
+  <section id="visuals" class="visuals" data-label="Key visuals"></section>
+  <section id="redesign" class="redesign" data-label="New design"></section>
+  
+  <section id="social" class="sec social" data-label="Social"></section>
+  <section id="outdoor" class="sec outdoor" data-label="Outdoor"></section>
+  
+  
+  <section id="close" class="close" data-label="Close"></section>
+</main>
+
+<div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="ov-x glass" id="lb-x" aria-label="Close">&#x2715;</button>
+  <button class="ov-btn prev glass" id="lb-prev" aria-label="Previous">&#x2039;</button>
+  <button class="ov-btn next glass" id="lb-next" aria-label="Next">&#x203A;</button>
+  <figure class="lb-fig"><img id="lb-img" alt=""><figcaption class="lb-cap"><b id="lb-n"></b><span id="lb-t"></span></figcaption></figure>
+</div>
+<div class="ov" id="pl" role="dialog" aria-modal="true" aria-label="Film player">
+  <button class="ov-x glass" id="pl-x" aria-label="Close">&#x2715;</button>
+  <div class="pl-frame glass" id="pl-frame">
+    <video id="pl-video" controls playsinline preload="none"></video>
+    <div class="pl-meta"><span id="pl-title"></span><span class="chip sm ember" id="pl-soon" hidden>Coming soon</span></div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer glass glass-dark" id="drawer" aria-hidden="true" aria-label="Story rules and best posting times"></aside>
+
+<script src="data/campaign.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sections.js"></script>
+<script src="js/brain.js"></script>
+<script src="../_kit/overview.js"></script>
+<script>
+/* 018 · Every line is cut from this case's entry in 02_site/content/projects.json (dont-waste-your-day: client, role,
+   challenge, decision, summary, outcome). */
+EXEC_OVERVIEW.fill(document.getElementById('overview'), {
+  industry: 'Healthcare · Andalusia Hospitals',
+  scope: 'Campaign for the mobile app: key visuals, social and outdoor, and a proposed redesign',
+  role: 'Creative Director',
+  challenge: 'People in Egypt still lose whole days waiting at the hospital. The app already lets them book, take a queue number and follow it from anywhere. Most simply didn’t know.',
+  decision: 'The campaign could only promise what the released app actually does today. New ideas went into a separate redesign proposal, labelled as a proposal.',
+  execution: 'One idea, carried from the campaign line to a key-visual system to a proposed redesign of the app itself.',
+  evidence: 'Impact not yet published. Shown here as made: the campaign visuals, and a redesign prototype.',
+  next: '#idea'
+});
+</script>
+<script>APP.start();</script>
+<a id="mg-back" href="../../#/work" style="position:fixed;left:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:rgba(10,10,10,.72);color:#f2f0ea;font:500 13px Montserrat,system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.14)">&larr; Maged El-Gohary &middot; Work</a>
+</body>
+</html>

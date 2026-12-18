@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12241A">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:,">
+<title>Andalusia Health — the redesigned app</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/more.css">
+<link rel="stylesheet" href="css/plus.css">
+<link rel="stylesheet" href="../_kit/overview.css">
+<style>
+/* 018 · executive overview in this deck's own colours. It sits between the hero and the visit, where the phone is on
+   the right of a wide screen: the block keeps to the left. On a phone screen the 3D phone is in the middle, so the
+   block is a solid sheet that passes over it. */
+.xo{--xo-ink:var(--on-dark);--xo-soft:var(--on-dark-2);--xo-accent:var(--bronze-200);--xo-line:rgba(233,211,176,.2);--xo-btn:var(--cream);--xo-btn-ink:var(--green-900);--xo-pad:var(--pad);padding-bottom:clamp(110px,22vh,240px)}
+.xo .xo-in{max-width:min(50vw,800px);margin:0}
+.xo .xo-i--s{grid-column:span 12}
+@media (min-width:1500px){.xo .xo-i--s{grid-column:span 4}}
+@media (max-width:1100px){.xo .xo-i{grid-column:span 12}}
+@media (max-width:760px){.xo{background:var(--green-940);padding-bottom:64px}.xo .xo-in{max-width:none}}
+</style>
+</head>
+<body data-tone="dark" data-btone="dark">
+<!--
+  Andalusia app presentation. Static, no libraries, no network; opens from file:// and from a sub-path.
+  Layers, back to front:  .atmo (fixed dark light)  ·  .sheets (the cream sheets of the light sections, scroll with the page; built by js/engine.js from data-tone="light")  ·  .words  ·  .stage (fixed 3D phone, shared by the hero and the journey)  ·  main (sections, text)  ·  .top / .dock (chrome)
+  URL switches:  ?static=1  intro finished, no smoothing (stills)   ·   ?capture=1  no clock of its own; driven by window.__site.frame(dtMs, scrollY)
+  Scripts are classic (file:// blocks modules). Order matters: data, engine, stage, try, features, plus, layers, more, main.
+-->
+
+<div class="boot" id="boot" aria-hidden="true"><img src="assets/brand/lockup.svg" alt="" width="228" height="51"><i></i></div>
+
+<div class="atmo" aria-hidden="true">
+  <div class="atmo-dark"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+</div>
+<div class="sheets" id="sheets" aria-hidden="true"></div>
+<div class="words" id="words" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#hero" aria-label="Andalusia Health, back to the start"><img src="assets/brand/lockup.svg" alt="Andalusia Health" width="228" height="51"></a>
+  <nav class="dock" id="dock" aria-label="Sections"></nav>
+  <div class="count" aria-hidden="true"><b id="count-now">01</b><i></i><span id="count-all">10</span></div>
+</header>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+<!-- the phone: one actor for the hero and the journey -->
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="rig" id="rig">
+    <div class="halo"></div>
+    <div class="arch arch-dark"><i></i></div>
+    <div class="arch arch-light"><i></i></div>
+    <div class="ghosts" id="ghosts"></div>
+    <div class="ph-shadow"></div>
+    <div class="phone" id="phone">
+      <div class="ph-edges" id="ph-edges"></div>
+      <div class="ph-body"></div>
+      <div class="ph-screen" id="ph-screen"><div class="ph-veil" id="ph-veil"></div></div>
+      <div class="ph-island"></div>
+      <div class="ph-glare"><i id="ph-glare"></i></div>
+      <div class="lifts" id="lifts"></div>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="sec hero" id="hero" data-nav="Intro" data-tone="dark">
+    <div class="hero-copy" id="hero-copy">
+      <p class="eyebrow rv" data-d="0.55"><span>Andalusia Health</span><i></i><span>the redesigned app</span></p>
+      <h1 class="display">
+        <span class="ln"><span class="rv" data-d="0.7">Respects</span></span>
+        <span class="ln"><span class="rv" data-d="0.8">your time.</span></span>
+        <span class="ln soft"><span class="rv" data-d="0.95">Reassures</span></span>
+        <span class="ln soft"><span class="rv" data-d="1.05">your family.</span></span>
+      </h1>
+      <p class="lede rv" data-d="1.3">One app for the whole visit, from finding a doctor to the pharmacy. It is built as a working prototype, in Arabic and English, and you can tap it further down this page.</p>
+      <ul class="facts rv" data-d="1.5">
+        <li><b>264</b><span>named screens and states</span></li>
+        <li><b>13 + 2</b><span>new features with Andalusia Plus</span></li>
+        <li><b>6</b><span>layers over every screen</span></li>
+      </ul>
+    </div>
+    <a class="cue" href="#journey" id="cue"><span>Scroll</span><i></i></a>
+  </section>
+
+  <!-- ============ EXECUTIVE OVERVIEW (018): filled at the end of the page; no data-nav, so the dock keeps its ten chapters ============ -->
+  <section class="sec" id="overview" data-tone="dark"></section>
+
+  <!-- ============ SECTION A — ONE VISIT, START TO FINISH (pinned) ============ -->
+  <section class="sec journey" id="journey" data-nav="The visit" data-tone="light">
+    <div class="j-pin">
+      <div class="j-copy">
+        <header class="j-head">
+          <p class="eyebrow dark"><span>The main journey</span></p>
+          <h2 class="title">One visit, <br>start to finish.</h2>
+        </header>
+        <div class="j-steps" id="j-steps"></div>
+        <ol class="j-rail" id="j-rail"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION B — TRY IT (live prototype) ============ -->
+  <section class="sec try" id="try" data-nav="Try it" data-tone="dark">
+    <div class="try-grid">
+      <div class="try-copy">
+        <p class="eyebrow"><span>Try it</span></p>
+        <h2 class="title light">This is the app.<br><span class="soft">Tap it.</span></h2>
+        <p class="lede">The working prototype runs inside this phone. All the data is dummy and nothing calls a service.</p>
+        <ol class="hints">
+          <li><b>01</b><div><h3>Book a visit</h3><p>Tap <span class="ar" lang="ar" dir="rtl">حجز عيادة</span> on Home, then choose a doctor, a day and a time. The cost shows before you confirm.</p></div></li>
+          <li><b>02</b><div><h3>Change the look</h3><p>Tap the greeting on Home to open the profile: <span class="ar" lang="ar" dir="rtl">المظهر</span> for dark mode, <span class="ar" lang="ar" dir="rtl">الوضع المريح</span> for the comfort mode made for older patients.</p></div></li>
+          <li><b>03</b><div><h3>Switch to a family member</h3><p>Tap the round avatar at the top of Home and pick Mariam, Youssef or Hassan. The whole app follows.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="try-phone" id="try-phone">
+        <div class="arch arch-try"><i></i></div>
+        <div class="live" id="live">
+          <div class="live-body"></div>
+          <div class="live-screen" id="live-screen">
+            <img class="live-poster" id="live-poster" data-src="assets/screens/home_ar.webp" alt="">
+            <!-- the iframe is added by js/try.js while the page is at rest (the app is a 2 MB single file) -->
+            <button type="button" class="live-gate" id="live-gate" hidden><span>Tap to use the app</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="try-ctl" id="try-ctl">
+        <div class="ctl">
+          <span class="ctl-label">Language</span>
+          <div class="seg" role="group" aria-label="App language">
+            <button type="button" data-lang="ar" class="on" aria-pressed="true"><span class="ar" lang="ar">العربية</span></button>
+            <button type="button" data-lang="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <span class="ctl-label">Appearance</span>
+          <div class="seg" role="group" aria-label="App appearance">
+            <button type="button" data-theme="light" class="on" aria-pressed="true">Light</button>
+            <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+        <div class="ctl ctl-row">
+          <button type="button" class="ghost-btn" id="live-restart">Start again</button>
+          <a class="ghost-btn" id="live-open" href="assets/app/index.html?lang=ar" target="_blank" rel="noopener">Open full screen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES — 13 new features (pinned; a row of phones travels sideways) ============ -->
+  <section class="sec features" id="features" data-nav="Features" data-tone="light">
+    <div class="f-pin">
+      <div class="f-track" id="f-track" aria-hidden="true"></div>
+      <div class="f-col">
+        <header class="f-head">
+          <p class="eyebrow dark"><span>What is new</span></p>
+          <h2 class="title">Thirteen <br>new features.</h2>
+        </header>
+        <div class="f-items" id="f-items"></div>
+        <ol class="f-rail" id="f-rail"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANDALUSIA PLUS — care that pays back (ticket 004; pinned: the card turns over, then the screen is wiped; then Play & earn with a live wheel) ============ -->
+  <section class="sec plus" id="plus" data-nav="Plus" data-tone="dark">
+    <div class="pl-run" id="pl-run">
+      <div class="l-pin">
+        <div class="l-stage" id="pl-stage" aria-hidden="true">
+          <div class="arch arch-ly"><i></i></div>
+          <div class="l-phone" id="pl-phone">
+            <div class="dev"><div class="dev-screen" id="pl-screen"></div></div>
+            <div class="l-div" id="pl-div"><i></i><b></b><span class="l-la" id="pl-la"></span><span class="l-lb" id="pl-lb"></span></div>
+            <div class="pl-card" id="pl-card"><i class="pl-card-sh"></i><div class="pl-card-in" id="pl-card-in"></div></div>
+          </div>
+          <p class="l-cap" id="pl-cap"></p>
+        </div>
+        <div class="l-col">
+          <header class="l-head">
+            <p class="eyebrow"><span>The loyalty programme</span></p>
+            <h2 class="title light">Andalusia Plus. <br><span class="soft">Care that pays back.</span></h2>
+          </header>
+          <div class="l-items" id="pl-items"></div>
+        </div>
+        <ol class="l-index" id="pl-index"></ol>
+      </div>
+    </div>
+
+    <div class="pp" id="play">
+      <header class="pp-head">
+        <p class="eyebrow" data-rise><span>Play &amp; earn</span></p>
+        <h2 class="title light" data-rise>Three small games. <br><span class="soft">One balance.</span></h2>
+        <p class="lede" data-rise>A daily spin, a scratch card after each visit and a seven-day health streak. Every point goes into the same Andalusia Plus card.</p>
+      </header>
+      <div class="pp-grid">
+        <div class="pp-wheel" id="pp-wheel" data-rise data-s="ready">
+          <div class="pp-top"><span class="pp-k">Daily spin</span><span class="pp-pill"><img src="assets/brand/plus_symbol_cream.svg" alt="" width="14" height="16"><b id="pp-bal">1,240</b></span></div>
+          <p class="pp-title" id="pp-title" aria-live="polite">Your free spin is ready</p>
+          <p class="pp-sub" id="pp-sub">Tap Spin to play.</p>
+          <div class="pp-box" id="pp-box">
+            <span class="pp-rim" id="pp-rim"></span><span class="pp-disc" id="pp-disc"></span><span class="pp-glass"></span>
+            <span class="pp-hub"><img src="assets/brand/plus_symbol_cream.svg" alt="" width="40" height="46"></span>
+            <span class="pp-pointer" id="pp-pointer"></span>
+            <span class="pp-won" id="pp-won"><b>+50</b><small>points</small></span>
+          </div>
+          <button type="button" class="pp-spin" id="pp-spin"><span>Spin</span></button>
+          <p class="pp-fair">One free spin a day. Points have no cash value. <button type="button" class="pp-again" id="pp-again" hidden>Reset the demo</button></p>
+        </div>
+        <ul class="pp-games" id="pp-games"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LAYERS — one app, six ways (pinned; the same phone is wiped from one state to the next) ============ -->
+  <section class="sec layers" id="layers" data-nav="Layers" data-tone="dark">
+    <div class="l-pin">
+      <div class="l-stage" id="l-stage" aria-hidden="true">
+        <div class="arch arch-ly"><i></i></div>
+        <div class="l-phone" id="l-phone">
+          <div class="dev"><div class="dev-screen" id="l-screen"></div></div>
+          <div class="l-div" id="l-div"><i></i><b></b><span class="l-la" id="l-la"></span><span class="l-lb" id="l-lb"></span></div>
+        </div>
+        <div class="l-win" id="l-win"><img data-src="assets/screens/ly_present_ar.webp" alt="" width="1230" height="1200"></div>
+        <p class="l-cap" id="l-cap"></p>
+      </div>
+      <div class="l-col">
+        <header class="l-head">
+          <p class="eyebrow"><span>Over every screen</span></p>
+          <h2 class="title light">One app, <br><span class="soft">six ways.</span></h2>
+        </header>
+        <div class="l-items" id="l-items"></div>
+      </div>
+      <ol class="l-index" id="l-index"></ol>
+    </div>
+  </section>
+
+  <!-- ============ DESIGN SYSTEM — Andalusia Glass ============ -->
+  <section class="sec system" id="design-system" data-nav="Design" data-tone="light">
+    <header class="s-head">
+      <p class="eyebrow dark" data-rise><span>The design system</span></p>
+      <h2 class="title" data-rise>Andalusia Glass.</h2>
+      <p class="lede dark" data-rise>A frosted-glass language carried by Andalusia&rsquo;s own materials: cream paper, sage, deep green and bronze. Everything below is live; tap it.</p>
+    </header>
+
+    <!-- three rules -->
+    <div class="s-rules">
+      <article class="s-rule glass" data-rise>
+        <div class="s-demo s-demo-arch"><div class="niche"><i></i><b>DR</b></div></div>
+        <p class="s-k">Rule 01</p>
+        <h3>The arch.</h3>
+        <p>A doctor stands in a luminous niche with a hairline bronze inner line. Once per screen at most.</p>
+      </article>
+      <article class="s-rule glass" data-rise>
+        <div class="s-demo s-demo-pick">
+          <div class="days" id="s-days" role="group" aria-label="Pick a day">
+            <button type="button" class="day off" disabled><small>Sat</small>21</button>
+            <button type="button" class="day"><small>Sun</small>22</button>
+            <button type="button" class="day on" aria-pressed="true"><small>Mon</small>23</button>
+            <button type="button" class="day"><small>Tue</small>24</button>
+            <button type="button" class="day off" disabled><small>Wed</small>25</button>
+            <button type="button" class="day"><small>Thu</small>26</button>
+          </div>
+          <button type="button" class="btn-primary" id="s-book"><span>Book</span><i></i></button>
+        </div>
+        <p class="s-k">Rule 02</p>
+        <h3>Bronze is yours. <br>Green acts.</h3>
+        <p>The selected day, your time, your queue token and your points are bronze. The primary button, the active tab and send are deep green. They never swap.</p>
+      </article>
+      <article class="s-rule glass" data-rise>
+        <div class="s-demo s-demo-meter">
+          <div class="meter"><i style="--v: 0.72"></i></div>
+          <div class="meter dots"><i style="--v: 0.83"></i></div>
+          <div class="days small"><span class="day off">21</span><span class="day">22</span><span class="day off">25</span></div>
+        </div>
+        <p class="s-k">Rule 03</p>
+        <h3>Hatch and dots <br>are states.</h3>
+        <p>Diagonal hatch means unavailable or remaining. Bronze dots mean points and values that need care. No grey disabled fills.</p>
+      </article>
+    </div>
+
+    <!-- colour -->
+    <div class="s-row">
+      <div class="s-label" data-rise><p class="s-k">Colour</p><h3>Green-black ink, <br>never grey.</h3><p>No pink, lilac, blue or pure black. Shadows are tinted green.</p></div>
+      <ul class="s-colors" id="s-colors">
+        <li data-rise style="--c: #1F3828; --t: #FBF4E8"><b>Green 900</b><span>#1F3828</span><em>Primary fill</em></li>
+        <li data-rise style="--c: #3F5B46; --t: #FBF4E8"><b>Green 700</b><span>#3F5B46</span><em>Icons, numerals</em></li>
+        <li data-rise style="--c: #5E7F63; --t: #FBF4E8"><b>Green 500</b><span>#5E7F63</span><em>Meter fill</em></li>
+        <li data-rise style="--c: #DDEADF; --t: #14241A"><b>Sage 200</b><span>#DDEADF</span><em>Background</em></li>
+        <li data-rise style="--c: #FBF4E8; --t: #14241A"><b>Cream</b><span>#FBF4E8</span><em>Paper, text on dark</em></li>
+        <li data-rise style="--c: #E9D3B0; --t: #14241A"><b>Bronze 200</b><span>#E9D3B0</span><em>Glow</em></li>
+        <li data-rise style="--c: #C9A063; --t: #14241A"><b>Bronze 400</b><span>#C9A063</span><em>Accent, dots</em></li>
+        <li data-rise style="--c: linear-gradient(160deg, #8C653F, #805B39 52%, #6E4E2D); --t: #FFFFFF"><b>Selected</b><span>#8C653F &rarr; #6E4E2D</span><em>Every &ldquo;yours&rdquo; state</em></li>
+        <li data-rise style="--c: #14241A; --t: #FBF4E8"><b>Ink</b><span>#14241A</span><em>Text at 100 / 66 / 44 %</em></li>
+        <li data-rise style="--c: #C8513C; --t: #FFFFFF"><b>Alert</b><span>#C8513C</span><em>Emergency, end call only</em></li>
+      </ul>
+    </div>
+
+    <!-- type -->
+    <div class="s-row s-type">
+      <div class="s-label" data-rise><p class="s-k">Type</p><h3>Two faces, <br>one voice.</h3><p>Montserrat 500 and 600 for Latin, Graphik Arabic for Arabic. Tabular lining numerals everywhere.</p></div>
+      <div class="s-spec glass" data-rise>
+        <div class="spec-big"><span class="la">Aa</span><span class="ar" lang="ar">أب</span></div>
+        <div class="spec-names"><span>Montserrat</span><span class="ar" lang="ar" dir="rtl">Graphik Arabic · جرافيك</span></div>
+        <ul class="scale">
+          <li><em>Numeral XL · 108 / 0.9</em><b class="t-xl">A<i>·</i>12</b></li>
+          <li><em>Numeral L · 46</em><b class="t-l">1,240</b></li>
+          <li><em>Display · 33 / 1.04</em><b class="t-d">Find a doctor</b></li>
+          <li><em>Title · 19 / 1.2</em><b class="t-t">Your next visit</b></li>
+          <li><em>Body · 14 / 1.4</em><b class="t-b">Mon 23 Nov · 7:30 PM · In clinic</b></li>
+          <li><em>Arabic · Graphik</em><b class="t-a ar" lang="ar" dir="rtl">الاثنين 23 نوفمبر · 7:30 م</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- glass + shape -->
+    <div class="s-row s-glassrow">
+      <div class="s-label" data-rise><p class="s-k">Glass and shape</p><h3>Three layers <br>at most.</h3><p>Glass over the background, strong glass on glass, solid white on top. Radii nest: the outer radius is the inner one plus the padding.</p></div>
+      <div class="s-glass" id="s-glass" data-rise>
+        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+        <div class="g-card glass">
+          <p class="g-tag">Glass · radius 32</p>
+          <div class="g-inner glass-strong">
+            <p class="g-tag">Strong glass · radius 24</p>
+            <div class="g-rowx"><span class="g-pill">Solid pill</span><button type="button" class="toggle on" id="s-toggle" role="switch" aria-checked="true" aria-label="Example switch"><i></i></button></div>
+          </div>
+          <code>blur(26px) saturate(145%)<br>lit top edge · green-tinted shadow</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- motion -->
+    <div class="s-row s-motion">
+      <div class="s-label" data-rise><p class="s-k">Motion</p><h3>No linear easing <br>anywhere.</h3><p>One curve carries navigation. A dissolve is kept for changes of context, a gentle spring for success.</p></div>
+      <div class="s-moves">
+        <div class="s-curve glass" data-rise>
+          <svg viewBox="-6 -6 112 112" aria-hidden="true"><path class="ax" d="M0 0V100H100"/><path class="cv" d="M0 100C20 20 20 0 100 0"/></svg>
+          <div class="dot"><i></i></div>
+          <p><b>cubic-bezier(0.2, 0.8, 0.2, 1)</b><span>Forward 320 ms · back 280 ms</span></p>
+        </div>
+        <div class="s-move glass" data-rise><div class="mv mv-push"><i></i><b></b></div><p><b>Forward</b><span>Slides in; the screen beneath moves 28 % and dims</span></p></div>
+        <div class="s-move glass" data-rise><div class="mv mv-sheet"><i></i><b></b></div><p><b>Bottom sheet</b><span>Backdrop to 44 %, the panel rises, 340 ms</span></p></div>
+        <div class="s-move glass" data-rise><div class="mv mv-ok"><b></b></div><p><b>Success</b><span>A gentle spring, 600 ms</span></p></div>
+        <div class="s-move glass" data-rise><button type="button" class="mv mv-press" aria-label="Press me"><b>Press</b></button><p><b>Press</b><span>Every tappable scales to 96 % in 160 ms</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEFORE / AFTER ============ -->
+  <section class="sec ba" id="before-after" data-nav="Before / after" data-tone="dark">
+    <div class="ba-grid">
+      <div class="ba-copy">
+        <p class="eyebrow" data-rise><span>Before and after</span></p>
+        <h2 class="title light" data-rise>The same screens, <br><span class="soft">redrawn.</span></h2>
+        <p class="lede" data-rise>Drag the line across the phone. On one side is the app as it is today, on the other the redesign of the same screen.</p>
+        <div class="seg ba-tabs" id="ba-tabs" role="group" aria-label="Screen" data-rise></div>
+      </div>
+      <div class="ba-phone" id="ba-phone" data-rise>
+        <div class="arch arch-try"><i></i></div>
+        <div class="ba-dev" id="ba-dev">
+          <div class="dev"><div class="dev-screen" id="ba-screen">
+            <img class="ba-new" id="ba-new" alt="The redesigned screen">
+            <div class="ba-clip" id="ba-clip"><img class="ba-old" id="ba-old" alt="The same screen in the current app"></div>
+          </div></div>
+          <div class="ba-line" id="ba-line"><i></i><b></b></div>
+          <span class="ba-tag ba-tag-old">Today</span><span class="ba-tag ba-tag-new">Redesign</span>
+          <input type="range" id="ba-range" min="0" max="100" value="50" aria-label="How much of the current app is shown">
+        </div>
+      </div>
+      <div class="ba-notes" id="ba-notes" data-rise>
+        <div class="ba-note"><p class="s-k on-dark">Today</p><p id="ba-before"></p></div>
+        <div class="ba-note now"><p class="s-k on-dark">Redesign</p><p id="ba-after"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROPOSALS ============ -->
+  <section class="sec props" id="proposals" data-nav="Proposals" data-tone="light">
+    <header class="p-head">
+      <p class="p-flag" data-rise><i></i>AI recommendation &mdash; needs an operations decision</p>
+      <h2 class="title" data-rise>Two promises. <br>Operations decides.</h2>
+      <p class="lede dark" data-rise>The prototype shows both as working promises, with no disclaimer in the interface. They are proposals, not current policy.</p>
+    </header>
+    <div class="p-two">
+      <article class="p-card glass" data-rise>
+        <div class="p-shot" aria-hidden="true"><div class="dev"><div class="dev-screen"><img data-src="assets/screens/p_comp_ar.webp" alt=""></div></div></div>
+        <div class="p-body">
+          <p class="s-k">Proposal 01 · Compensation points</p>
+          <p class="p-num">15<small>min</small><span>or</span>50<small>points</small></p>
+          <h3>Seen within 15 minutes of your time, or 50 points land in Andalusia Plus by themselves.</h3>
+          <dl>
+            <dt>Where it shows</dt><dd>Your time is kept, the live visit, Andalusia Plus and its history, the points on Home.</dd>
+            <dt>Operations must decide</dt>
+            <dd><ul><li>Whether to promise a waiting time at all</li><li>The threshold: 15 minutes</li><li>The amount: 50 points</li><li>Which clinics</li><li>How the wait is measured</li></ul></dd>
+          </dl>
+        </div>
+      </article>
+      <article class="p-card glass" data-rise>
+        <div class="p-shot" aria-hidden="true"><div class="dev"><div class="dev-screen"><img data-src="assets/screens/f08_call_ar.webp" alt=""></div></div></div>
+        <div class="p-body">
+          <p class="s-k">Proposal 02 · Two-minute call back</p>
+          <p class="p-num">2:00</p>
+          <h3>One button, and a person calls within two minutes.</h3>
+          <dl>
+            <dt>Where it shows</dt><dd>Call me, with a countdown from 2:00, and Insurance and bills.</dd>
+            <dt>Operations must decide</dt>
+            <dd><ul><li>Staffing and hours for the promise</li><li>The time limit</li><li>What happens outside hours</li></ul></dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+    <div class="p-small">
+      <p class="s-k" data-rise>Smaller promises in the copy that follow from the same two</p>
+      <ul>
+        <li data-rise><b>&ldquo;Notes are read by a person&rdquo;</b><span>You said it. We did it.</span><em>Decide: who reads the notes.</em></li>
+        <li data-rise><b>&ldquo;9 days on average&rdquo;</b><span>The wall of You said it. We did it.</span><em>Decide: whether a figure is published, and which.</em></li>
+        <li data-rise><b>&ldquo;Free parking for 2 hours&rdquo;</b><span>Getting there</span><em>Decide: whether parking is free, and for how long.</em></li>
+        <li data-rise><b>&ldquo;Free delivery today&rdquo;</b><span>A refill, in Medications</span><em>Decide: whether a refill is delivered free, the same day.</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ CLOSE ============ -->
+  <section class="sec close" id="close" data-nav="Close" data-tone="dark">
+    <div class="c-in">
+      <img class="c-lock" data-rise src="assets/brand/lockup.svg" alt="Andalusia Health" width="228" height="51">
+      <p class="c-line" data-rise>Respects your time. <span>Reassures your family.</span></p>
+      <a class="c-btn" data-rise id="close-link" href="assets/app/index.html?lang=ar" target="_blank" rel="noopener"><span>Open the live prototype</span><i></i></a>
+    </div>
+  </section>
+
+</main>
+
+<script src="../_kit/overview.js"></script>
+<script>
+/* 018 · Every line is cut from this case's entry in 02_site/content/projects.json (app-redesign: client, role,
+   challenge, decision, contributors, outcome) and from the hero of this page. */
+EXEC_OVERVIEW.fill(document.getElementById('overview'), {
+  industry: 'Healthcare · Andalusia Health',
+  scope: 'A redesign of the hospital’s mobile app: a working prototype in Arabic and English, a design film and this presentation',
+  role: 'Creative Director · UX direction',
+  challenge: 'The app already held the services. What it did not do was answer the question a patient has on the day: where am I, how long, what next?',
+  decision: 'Design the app around time. One visit runs start to finish in the app, from choosing a doctor to the pharmacy, with the cost shown before you confirm.',
+  execution: 'The direction, the UX decisions and the look are mine. The screens, the working prototype and the film were built by AI agents from my briefs.',
+  evidence: 'A working prototype you can tap further down this page. Not released, so there is no usage data to show.',
+  next: '#journey'
+});
+</script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/try.js"></script>
+<script src="js/features.js"></script>
+<script src="js/plus.js"></script>
+<script src="js/layers.js"></script>
+<script src="js/more.js"></script>
+<script src="js/main.js"></script>
+<a id="mg-back" href="../../#/work" style="position:fixed;left:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:rgba(10,10,10,.72);color:#f2f0ea;font:500 13px Montserrat,system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.14)">&larr; Maged El-Gohary &middot; Work</a>
+</body>
+</html>

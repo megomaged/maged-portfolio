@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050912">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>ADAM — a personal AI assistant with a body</title>
+<link rel="stylesheet" href="assets/deck.css">
+<link rel="stylesheet" href="../_kit/overview.css">
+</head>
+<body>
+<!--
+  ADAM presentation. A hand-written page; its script and stylesheet are built from 04_darkroom/src/decks/adam.ts
+  (node scripts/build-decks.mjs). Recordings and stills are the real app, read from ../../media/adam.
+  Every statement comes from 02_site/content/projects.json (adam) or adam-system/GOAL.md. The scripted piece in
+  chapter 03 is an illustration and is labelled as one.
+-->
+<header class="top">
+  <a class="brand" href="#intro" aria-label="ADAM, back to the start"><b>ADAM</b><span>Personal AI</span></a>
+  <nav class="dock" id="dock" aria-label="Chapters"></nav>
+  <div class="count" aria-hidden="true"><b id="count-now">01</b><i></i><span id="count-all">08</span></div>
+</header>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+<main>
+
+  <!-- 01 -->
+  <section class="sec hero" id="intro" data-nav="Intro">
+    <div class="hero__media" aria-hidden="true">
+      <div class="hero__fig"><img src="img/hero.jpg" alt=""><video data-auto data-src="../../media/adam/loop.mp4" muted loop playsinline preload="none"></video></div>
+    </div>
+    <div class="wrap">
+      <p class="eyebrow rv"><b>01</b><i></i><span>Personal AI assistant · runs on my Mac</span></p>
+      <h1 class="display rv" data-d="0.08">ADAM</h1>
+      <p class="hero__line rv" data-d="0.16">An assistant with a body.</p>
+      <p class="lede rv" data-d="0.24">You talk to him. He listens, thinks and answers in his own voice, and he works through my tools with the skills and the memory I gave him.</p>
+      <div class="chips rv" data-d="0.32"><span class="chip b">Local · private</span><span class="chip">In daily use</span><span class="chip">Not a product</span></div>
+    </div>
+    <a class="cue" href="#overview"><span>Scroll</span><i></i></a>
+  </section>
+
+  <!-- 018 · executive overview: filled at the end of the page; no data-nav, so the dock keeps its eight chapters -->
+  <section class="sec" id="overview"></section>
+
+  <!-- 02 -->
+  <section class="sec why" id="why" data-nav="Why">
+    <div class="wrap">
+      <p class="eyebrow rv"><b>02</b><i></i><span>The problem</span></p>
+      <ol class="why__list">
+        <li class="rv"><span>Chat windows forget.</span></li>
+        <li class="rv" data-d="0.1"><span>They wait for you to type.</span></li>
+        <li class="rv" data-d="0.2"><span>They know nothing about how you work.</span></li>
+      </ol>
+      <div class="why__answer rv">
+        <b>So I built</b>
+        <p>An assistant that <em>lives on my machine</em>, <em>remembers</em> what I teach it, <em>speaks and listens</em>, and <em>stays private</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="how" data-nav="How it works">
+    <div class="wrap">
+      <header class="head">
+        <p class="eyebrow rv"><b>03</b><i></i><span>How it works</span></p>
+        <h2 class="title rv">Say it. He plans. <span class="soft">You decide.</span></h2>
+        <p class="lede rv">How a request travels, start to finish. The piece on the right is scripted, and the request in it is invented.</p>
+      </header>
+      <div class="how">
+        <ol class="steps rv" data-steps="adam-composer">
+          <li><button type="button" data-step><b>01</b><strong>You say it</strong><span>Hold to talk, or type. Voice in, voice out.</span></button></li>
+          <li><button type="button" data-step><b>02</b><strong>He plans</strong><span>The request becomes a short plan you can read.</span></button></li>
+          <li><button type="button" data-step><b>03</b><strong>He works</strong><span>He does the steps he can do alone, through my own tools.</span></button></li>
+          <li><button type="button" data-step><b>04</b><strong>You decide</strong><span>Then he stops and waits. Nothing leaves without my yes.</span></button></li>
+        </ol>
+        <div class="aidemo rv">
+          <div class="aidemo__stage" data-demo="adam-composer"></div>
+          <p class="aidemo__bar"><span class="aidemo__tag">Demo · fictional</span><span>A scripted illustration, not a recording · the request is invented</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="states" data-nav="Four states">
+    <div class="wrap">
+      <header class="head">
+        <p class="eyebrow rv"><b>04</b><i></i><span>Four states</span></p>
+        <h2 class="title rv">You can see him think.</h2>
+        <p class="lede rv">The orange core and the nerves carry the state, so you always know what he is doing without reading a word.</p>
+      </header>
+      <div class="states rv" data-tabs data-every="3400">
+        <div class="states__fig stack">
+          <img data-panel="0" src="../../media/adam/suit-idle.webp" alt="ADAM idle: the figure at rest" loading="lazy" decoding="async">
+          <img data-panel="1" src="../../media/adam/suit-listening.webp" alt="ADAM listening: rings open around his head" loading="lazy" decoding="async">
+          <img data-panel="2" src="../../media/adam/suit-thinking.webp" alt="ADAM thinking" loading="lazy" decoding="async">
+          <img data-panel="3" src="../../media/adam/suit-speaking.webp" alt="ADAM speaking" loading="lazy" decoding="async">
+        </div>
+        <div class="states__list" role="tablist" aria-label="ADAM's states">
+          <button type="button" role="tab" data-tab><b>01</b><strong>Idle</strong><span>Standing by.</span><i></i></button>
+          <button type="button" role="tab" data-tab><b>02</b><strong>Listening</strong><span>Rings open around his head while you talk.</span><i></i></button>
+          <button type="button" role="tab" data-tab><b>03</b><strong>Thinking</strong><span>No spinner. The body tells you.</span><i></i></button>
+          <button type="button" role="tab" data-tab><b>04</b><strong>Speaking</strong><span>He answers in his own voice.</span><i></i></button>
+        </div>
+      </div>
+      <p class="cap"><span>Stills from the app · real-time 3D, rendered live</span></p>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="abilities" data-nav="What he does">
+    <div class="wrap">
+      <header class="head">
+        <p class="eyebrow rv"><b>05</b><i></i><span>What he can do</span></p>
+        <h2 class="title rv">Memory, skills <span class="soft">and a second brain.</span></h2>
+      </header>
+      <ul class="abil" data-live>
+        <li class="rv"><div class="viz"><span class="viz__label">Voice</span><div class="v-voice"><div class="v-voice__bars" data-bars="34"></div><div class="v-voice__cap">Hold to talk</div></div></div>
+          <h3>He listens and answers</h3><p>Voice in, voice out, with chat when you prefer to type.</p></li>
+        <li class="rv" data-d="0.06"><div class="viz"><span class="viz__label">Memory</span><div class="v-mem"><u></u><u></u><u></u><b></b></div></div>
+          <h3>He remembers</h3><p>He reads any file you hand him, remembers it, and uses it again without being asked.</p></li>
+        <li class="rv" data-d="0.12"><div class="viz"><span class="viz__label">Skills</span><div class="v-skills"><span>Files</span><span>Documents</span><span>Mac actions</span><span>My skills</span></div></div>
+          <h3>He works through my tools</h3><p>He uses the skills I give him, on my own machine.</p></li>
+        <li class="rv"><div class="viz"><span class="viz__label">Camera</span><div class="v-sight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><i></i></div></div>
+          <h3>He sees a gesture</h3><p>A camera lets him read simple gestures.</p></li>
+        <li class="rv" data-d="0.06"><div class="viz"><span class="viz__label">Brain</span><div class="v-chain"><span>Claude</span><span>Codex</span><span>Gemini</span></div></div>
+          <h3>He never stops</h3><p>When one AI's credit runs low, the next takes over with the same persona and memory, then hands back.</p></li>
+        <li class="rv" data-d="0.12"><div class="viz"><span class="viz__label">Counterpart</span><div class="v-pair"><span>ADAM</span><span>EVE</span></div></div>
+          <h3>He is not alone</h3><p>His counterpart, EVE, shares the system with her own look and voice.</p></li>
+      </ul>
+      <p class="cap"><span>Diagrams, not screenshots</span></p>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="sec" id="decisions" data-nav="Decisions">
+    <div class="wrap">
+      <header class="head">
+        <p class="eyebrow rv"><b>06</b><i></i><span>The decisions</span></p>
+        <h2 class="title rv">Three rules <span class="soft">I gave him.</span></h2>
+      </header>
+      <div class="rv" data-cards="decisions" data-label="The three design decisions"></div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="sec" id="interface" data-nav="The interface">
+    <div class="wrap" data-tabs>
+      <header class="head">
+        <p class="eyebrow rv"><b>07</b><i></i><span>The real interface</span></p>
+        <h2 class="title rv">Recorded on my Mac.</h2>
+      </header>
+      <div class="rv">
+        <div class="iface__bar">
+          <div class="tabs__list" role="tablist" aria-label="Recordings">
+            <button type="button" role="tab" data-tab>Listening and answering</button>
+            <button type="button" role="tab" data-tab>He follows the pointer</button>
+            <button type="button" role="tab" data-tab>All the way round</button>
+          </div>
+          <span class="note">The app itself · nothing staged</span>
+        </div>
+        <div class="frame frame--16x9 stack">
+          <div data-panel="0"><video data-auto data-src="../../media/adam/app-c.mp4" poster="../../media/adam/app-poster.webp" muted loop playsinline preload="none" aria-label="Screen recording: ADAM listening and answering"></video></div>
+          <div data-panel="1"><video data-auto data-src="../../media/adam/interact.mp4" poster="img/interact.jpg" muted loop playsinline preload="none" aria-label="Screen recording: the 3D figure turns toward the pointer"></video></div>
+          <div data-panel="2"><video data-auto data-src="../../media/adam/turntable.mp4" poster="img/turntable.jpg" muted loop playsinline preload="none" aria-label="Screen recording: the 3D figure turning through 360 degrees"></video></div>
+        </div>
+        <p class="cap"><span>A real-time 3D character in a light suit, rendered live in the app</span><span>ADAM · local · private</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="sec" id="built" data-nav="Built by">
+    <div class="wrap">
+      <header class="head">
+        <p class="eyebrow rv"><b>08</b><i></i><span>Who built it</span></p>
+        <h2 class="title rv">I directed. <span class="soft">AI agents wrote the code.</span></h2>
+      </header>
+      <div class="built">
+        <div class="built__col rv"><h3>Maged El-Gohary</h3><ul><li>Concept</li><li>Character</li><li>Experience</li><li>Every decision</li></ul><p>I directed, tested and accepted each step.</p></div>
+        <div class="built__col b rv" data-d="0.08"><h3>AI coding agents</h3><ul><li>The code</li></ul><p>Written by Claude and Codex from my specifications.</p></div>
+      </div>
+      <p class="stackline rv"><b>Under it</b>Claude and Codex as the brain · local voice and speech-to-text fallbacks · three.js character</p>
+
+      <div class="status">
+        <p class="status__big rv">In daily use on my own Mac since <em>October 2026</em>.</p>
+        <p class="rv" data-d="0.08">A personal system: not a product, and not deployed. So there is no business result to report.</p>
+      </div>
+      <nav class="next rv" aria-label="More"><a href="../../#/work/synapse"><small>Next</small>SYNAPSE →</a><a href="../../#/work"><small>Back to</small>All work</a></nav>
+    </div>
+  </section>
+
+</main>
+
+<a id="mg-back" href="../../#/work" style="position:fixed;left:18px;bottom:18px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:rgba(10,10,10,.72);color:#f2f0ea;font:500 13px Montserrat,system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.14)">&larr; Maged El-Gohary &middot; Work</a>
+<script src="../_kit/overview.js"></script>
+<script>
+/* 018 · Every line is cut from 02_site/content/projects.json (adam: client, role, summary, challenge, decision, contributors, outcome). */
+EXEC_OVERVIEW.fill(document.getElementById('overview'), {
+  industry: 'Personal AI assistant',
+  scope: 'An assistant with a body. It runs on my Mac, with the skills and the memory I gave it.',
+  role: 'Concept, character, experience design and direction',
+  challenge: 'Chat windows forget, wait for you to type, and know nothing about how you work.',
+  decision: 'Give it a presence, not a chat box. Keep it local and private by default. Nothing leaves without my yes.',
+  execution: 'The concept, the character, the experience and every decision are mine. The code was written by AI coding agents from my specifications.',
+  evidence: 'In daily use on my own Mac since October 2026. A personal system, so there is no business result to report.',
+  next: '#why'
+});
+</script>
+<script src="assets/deck.js" defer></script>
+</body>
+</html>

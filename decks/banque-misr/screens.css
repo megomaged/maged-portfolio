@@ -1,0 +1,22 @@
+/* Venue screens chapter (ticket 025), deck-local. Uses the kit's .tile and its variables.
+   Desktop: the two wide screens in a row, the tunnel pair under them, the tall tower beside both rows.
+   Mobile: wide screens stacked, the tunnel pair side by side, the tower centred. */
+.scr{margin:0;min-width:0}
+.scr-box{width:100%;aspect-ratio:var(--a);background:#000}
+.scr-box img,.scr-box video{display:block;width:100%;height:100%;object-fit:cover}
+.scr figcaption{margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text)}
+.scr-kv{margin-bottom:clamp(22px,3vw,44px)}
+.scr-kv .scr-box{border-radius:22px}
+.scr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.553fr);gap:clamp(14px,1.8vw,26px);align-items:start}
+.scr-pair{grid-column:1 / 3;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.scr-pair .scr:first-child .scr-box{border-top-right-radius:4px;border-bottom-right-radius:4px}
+.scr-pair .scr:last-child .scr-box{border-top-left-radius:4px;border-bottom-left-radius:4px}
+.scr-pair .scr:last-child figcaption{text-align:right}
+.scr-tower{grid-column:3;grid-row:1 / 3}
+@media (max-width:760px){
+  .scr-grid{grid-template-columns:1fr}
+  .scr-pair,.scr-tower{grid-column:1;grid-row:auto}
+  .scr-tower{width:58%;margin:0 auto}
+  .scr-tower figcaption{text-align:center}
+  .scr-kv .scr-box{border-radius:14px}
+}

@@ -1,0 +1,25 @@
+/* Executive Overview (ticket 018): one optional block, shown right after a deck's hero. Built by overview.js.
+   It has no colours of its own. Every deck gives it its own through these variables; the defaults are the campaign
+   kit's (kit.css), so a kit deck needs nothing:
+     --xo-ink   text            --xo-soft  quieter text      --xo-accent  labels
+     --xo-line  hairlines       --xo-btn   button ground     --xo-btn-ink button text
+     --xo-pad   side padding    --xo-max   content width     --xo-font    typeface (inherits by default) */
+.xo{position:relative;z-index:1;box-sizing:border-box;padding:clamp(64px,10vh,120px) var(--xo-pad,var(--pad,clamp(20px,5vw,84px)));
+  color:var(--xo-ink,var(--ink,#f4f1ea));font-family:var(--xo-font,inherit)}
+.xo *{box-sizing:border-box}
+.xo-in{max-width:var(--xo-max,1500px);margin:0 auto}
+.xo-k{margin:0;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1.4;color:var(--xo-accent,var(--accent-text,currentColor))}
+.xo-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,3vw,56px);margin:clamp(18px,3vh,30px) 0 0;padding:0}
+.xo-i{grid-column:span 6;margin:0;padding:clamp(16px,2.4vh,24px) 0 clamp(18px,2.8vh,28px);border-top:1px solid var(--xo-line,var(--line,rgba(255,255,255,.16)))}
+.xo-i--s{grid-column:span 4}
+.xo-i dt{margin:0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.4;color:var(--xo-soft,var(--ink-2,currentColor))}
+.xo-i dd{margin:10px 0 0;max-width:38em;font-size:clamp(15px,1.12vw,18px);font-weight:400;line-height:1.55;text-wrap:pretty}
+.xo-i--s dd{font-size:clamp(17px,1.45vw,23px);font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.xo-go{display:inline-flex;align-items:center;gap:12px;height:52px;margin-top:clamp(10px,2vh,22px);padding:0 26px;border-radius:999px;
+  font-size:14px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;
+  background:var(--xo-btn,linear-gradient(135deg,var(--accent-hi,#fff),var(--accent,#ddd)));color:var(--xo-btn-ink,var(--on-accent,#111));
+  transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.xo-go:hover,.xo-go:focus-visible{transform:translateY(-2px)}
+.xo-go i{font-style:normal;font-size:16px;line-height:1}
+@media (max-width:900px){.xo-i{grid-column:span 12}.xo-i--s{grid-column:span 12}.xo-i--s dd{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.xo-go{transition:none}}
